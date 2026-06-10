@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Learners Report — Pre-K3 IB Analyzer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--purple:#7B6FE8;--purple-lt:#F0EEFF;--teal:#2DB896;--teal-lt:#E8FAF5;--coral:#F27B64;--amber:#F5A623;--amber-lt:#FFF8EC;--dark:#1E1E2E;--gray:#5A5A78;--border:#E8E8F0;--bg:#F7F6FF;--white:#fff;--r:16px}
+    body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
+    header{background:linear-gradient(135deg,#7B6FE8,#A78BFA 50%,#2DB896);padding:2.5rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+    header::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.08),transparent 60%)}
+    .h-emoji{font-size:3rem;display:block;margin-bottom:.5rem}
+    header h1{font-size:1.9rem;font-weight:900;color:#fff;letter-spacing:-.5px}
+    header p{color:rgba(255,255,255,.85);font-size:.95rem;margin-top:.3rem}
+    .ib-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:4px 16px;font-size:.78rem;font-weight:700;margin-top:.9rem}
+    main{max-width:680px;margin:0 auto;padding:1.75rem 1.25rem 4rem}
+    .card{background:#fff;border-radius:var(--r);box-shadow:0 4px 24px rgba(123,111,232,.1);padding:1.75rem;margin-bottom:1.25rem}
+    #pin-screen h2{font-size:1.15rem;font-weight:800;margin-bottom:.3rem}
+    #pin-screen p{font-size:.88rem;color:var(--gray);margin-bottom:1.25rem;line-height:1.6}
+    .pin-row{display:flex;gap:10px}
+    .pin-input{flex:1;padding:12px 16px;border:2px solid var(--border);border-radius:12px;font-family:'Nunito',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-align:center;outline:none;transition:border-color .2s}
+    .pin-input:focus{border-color:var(--purple)}
+    .pin-btn{padding:12px 22px;background:var(--purple);color:#fff;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .2s;white-space:nowrap}
+    .pin-btn:hover{transform:translateY(-1px)}
+    .pin-note{font-size:.78rem;color:#aaa;margin-top:.75rem;text-align:center}
+    #main-screen{display:none}
+    .welcome-bar{background:linear-gradient(135deg,var(--teal-lt),var(--purple-lt));border-radius:12px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;border:1px solid var(--border)}
+    .welcome-bar span{font-size:.88rem;color:var(--gray)}
+    .rem-badge{background:#fff;border:1.5px solid var(--border);border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:700;color:var(--purple)}
+    .tabs{display:flex;gap:8px;margin-bottom:1.5rem}
+    .tab{flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;text-align:center;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;color:var(--gray);transition:all .2s}
+    .tab.active{border-color:var(--purple);background:var(--purple-lt);color:var(--purple)}
+    .tab span{display:block;font-size:1.4rem;margin-bottom:2px}
+    .name-row{display:flex;gap:10px;align-items:center;margin-bottom:1rem}
+    .name-row label{font-size:.83rem;font-weight:700;color:var(--gray);white-space:nowrap}
+    .name-row input{flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+    .name-row input:focus{border-color:var(--purple)}
+    .drop{border:2px dashed var(--border);border-radius:12px;padding:1.5rem 1rem;text-align:center;cursor:pointer;position:relative;transition:all .2s;margin-bottom:1rem}
+    .drop:hover,.drop.over{border-color:var(--purple);background:var(--purple-lt)}
+    .drop.done{border-color:var(--teal);background:var(--teal-lt)}
+    .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .drop-icon{font-size:1.8rem;margin-bottom:4px}
+    .drop-lbl{font-size:.88rem;font-weight:700;color:var(--gray)}
+    .drop-sub{font-size:.75rem;color:#bbb;margin-top:2px}
+    .drop-fname{display:none;font-size:.8rem;color:var(--teal);font-weight:700;margin-top:5px}
+    .drop.done .drop-fname{display:block}
+    .analyze-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--purple),#9B8FF5);color:#fff;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(123,111,232,.35)}
+    .analyze-btn:hover{transform:translateY(-1px)}
+    .analyze-btn:disabled{background:#ccc;box-shadow:none;transform:none;cursor:not-allowed}
+    .prog-card{display:none;text-align:center}
+    .prog-card.on{display:block}
+    .prog-wrap{background:var(--border);border-radius:999px;height:7px;overflow:hidden;margin:1rem 0 .5rem}
+    .prog-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--teal));border-radius:999px;width:4%;transition:width .5s ease;animation:pulse 1.5s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+    .prog-msg{font-size:.9rem;font-weight:700;color:var(--gray)}
+    .dots::after{content:'';animation:dot 1.5s steps(3,end) infinite}
+    @keyframes dot{0%{content:'.'}33%{content:'..'}66%{content:'...'}100%{content:''}}
+    .result-card{display:none}
+    .result-card.on{display:block}
+    .result-bar{display:flex;gap:8px;align-items:center;padding:1rem 1.5rem;background:linear-gradient(135deg,var(--teal-lt),var(--purple-lt));border-bottom:1px solid var(--border)}
+    .result-bar h3{font-size:.95rem;font-weight:800;flex:1}
+    .tbtn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;border:none;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;transition:all .15s}
+    .tbtn-pdf{background:var(--purple);color:#fff}
+    .tbtn-new{background:#fff;color:var(--gray);border:1.5px solid var(--border)}
+    .tbtn-new:hover{border-color:var(--purple);color:var(--purple)}
+    #report-frame{width:100%;border:none;height:820px;display:block}
+    .err{display:none;background:#FFF0ED;border:1.5px solid var(--coral);border-radius:10px;padding:10px 14px;font-size:.85rem;color:#c0392b;margin-bottom:1rem}
+    .err.on{display:block}
+    .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1.25rem}
+    @media(max-width:520px){.tips{grid-template-columns:1fr}}
+    .tip{background:#fff;border-radius:12px;padding:1rem;text-align:center;border:1px solid var(--border)}
+    .tip-i{font-size:1.5rem;margin-bottom:5px}
+    .tip h4{font-size:.8rem;font-weight:800;margin-bottom:3px}
+    .tip p{font-size:.72rem;color:var(--gray);line-height:1.4}
+  </style>
+</head>
+<body>
+<header>
+  <span class="h-emoji">🎓</span>
+  <h1>Little Learners Report</h1>
+  <p>IB Pre-K3 Development Analyzer · Powered by Claude AI</p>
+  <div class="ib-pill">⭐ IB World School · Free for Parents</div>
+</header>
+<main>
+  <!-- PIN -->
+  <div class="card" id="pin-screen">
+    <h2>🔑 Enter your PIN to get started</h2>
+    <p>This tool is provided by your school community.<br>Enter the PIN you received to begin.</p>
+    <div class="pin-row">
+      <input class="pin-input" id="pin-input" type="text" maxlength="10" placeholder="XXXXXX" autocomplete="off" onkeydown="if(event.key==='Enter')verifyPin()"/>
+      <button class="pin-btn" onclick="verifyPin()">Enter →</button>
+    </div>
+    <div class="err" id="pin-err"></div>
+    <p class="pin-note">No PIN? Contact whoever shared this tool with you.</p>
+  </div>
+
+  <!-- Main -->
+  <div id="main-screen">
+    <div class="welcome-bar">
+      <span>👋 Welcome! PIN: <strong id="pin-display"></strong></span>
+      <span class="rem-badge" id="rem-badge">— uses left</span>
+    </div>
+    <div class="card">
+      <div style="font-size:1rem;font-weight:800;margin-bottom:1.25rem">📋 Upload Progress Report</div>
+      <div class="tabs">
+        <button class="tab active" id="tab-s" onclick="setMode('single')"><span>📄</span>Single Semester</button>
+        <button class="tab" id="tab-d" onclick="setMode('dual')"><span>📊</span>Compare 2 Semesters</button>
+      </div>
+      <div class="name-row">
+        <label>Child's name:</label>
+        <input type="text" id="child-name" placeholder="e.g. Emma, Noah"/>
+      </div>
+      <div class="drop" id="dz1">
+        <input type="file" id="f1" accept=".pdf,.jpg,.jpeg,.png,.webp" onchange="onFile('dz1','f1','fn1','di1')"/>
+        <div class="drop-icon" id="di1">📄</div>
+        <div class="drop-lbl" id="dl1">Progress Report</div>
+        <div class="drop-sub">PDF, JPG, PNG, WEBP · Max 20MB</div>
+        <div class="drop-fname" id="fn1"></div>
+      </div>
+      <div id="sem2-wrap" style="display:none">
+        <div class="drop" id="dz2">
+          <input type="file" id="f2" accept=".pdf,.jpg,.jpeg,.png,.webp" onchange="onFile('dz2','f2','fn2','di2')"/>
+          <div class="drop-icon" id="di2">📄</div>
+          <div class="drop-lbl">Semester 2 Report</div>
+          <div class="drop-sub">PDF, JPG, PNG, WEBP · Max 20MB</div>
+          <div class="drop-fname" id="fn2"></div>
+        </div>
+      </div>
+      <div class="err" id="analyze-err"></div>
+      <button class="analyze-btn" id="analyze-btn" onclick="analyze()">✨ Generate Infographic Report</button>
+    </div>
+    <div class="card prog-card" id="prog-card">
+      <div class="prog-msg" id="prog-msg">Reading report<span class="dots"></span></div>
+      <div class="prog-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+      <div style="font-size:.75rem;color:#bbb;margin-top:4px">Claude is analyzing 6 developmental domains</div>
+    </div>
+    <div class="result-card" id="result-card">
+      <div class="result-bar">
+        <h3>🎉 Report ready!</h3>
+        <button class="tbtn tbtn-new" onclick="reset()">↩ New</button>
+        <button class="tbtn tbtn-pdf" onclick="printReport()">🖨️ Save PDF</button>
+      </div>
+      <iframe id="report-frame" title="Child Development Report"></iframe>
+    </div>
+    <div class="tips">
+      <div class="tip"><div class="tip-i">🌍</div><h4>IB PYP Framework</h4><p>All 10 IB Learner Profile attributes covered</p></div>
+      <div class="tip"><div class="tip-i">📊</div><h4>6 Domains</h4><p>Social · Language · Math · Physical · Inquiry · Creative</p></div>
+      <div class="tip"><div class="tip-i">📄</div><h4>PDF Export</h4><p>Print-ready A4 report with one click</p></div>
+    </div>
+  </div>
+</main>
+<script>
+let mode='single',pin='',remaining=0,html='';
+const msgs=['Reading report','Identifying developmental patterns','Mapping to IB Learner Profile','Comparing to Pre-K3 milestones','Designing your infographic','Almost ready'];
+let msgIdx=0,msgTimer=null;
+
+async function verifyPin(){
+  const p=document.getElementById('pin-input').value.trim().toUpperCase();
+  if(!p)return showPinErr('Please enter your PIN.');
+  const btn=document.querySelector('.pin-btn');
+  btn.textContent='Checking...';btn.disabled=true;
+  try{
+    const r=await fetch('/api/verify-pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:p})});
+    const d=await r.json();
+    if(!d.ok){showPinErr(d.message);btn.textContent='Enter →';btn.disabled=false;return;}
+    pin=p;remaining=d.remaining;
+    document.getElementById('pin-screen').style.display='none';
+    document.getElementById('main-screen').style.display='block';
+    document.getElementById('pin-display').textContent=pin;
+    document.getElementById('rem-badge').textContent=`${remaining} uses left`;
+  }catch(e){showPinErr('Connection error. Please try again.');btn.textContent='Enter →';btn.disabled=false;}
+}
+function showPinErr(m){const e=document.getElementById('pin-err');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4000);}
+function setMode(m){
+  mode=m;
+  document.getElementById('tab-s').classList.toggle('active',m==='single');
+  document.getElementById('tab-d').classList.toggle('active',m==='dual');
+  document.getElementById('sem2-wrap').style.display=m==='dual'?'block':'none';
+  document.getElementById('dl1').textContent=m==='dual'?'Semester 1 Report':'Progress Report';
+}
+function onFile(dz,inp,fn,di){
+  const f=document.getElementById(inp).files[0];if(!f)return;
+  document.getElementById(dz).classList.add('done');
+  document.getElementById(fn).textContent='✓ '+f.name;
+  document.getElementById(di).textContent='✅';
+}
+['dz1','dz2'].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over');});
+  el.addEventListener('dragleave',()=>el.classList.remove('over'));
+  el.addEventListener('drop',e=>{
+    e.preventDefault();el.classList.remove('over');
+    const w=id==='dz1'?1:2;const inp=document.getElementById(`f${w}`);
+    if(e.dataTransfer.files[0]){const dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);inp.files=dt.files;onFile(`dz${w}`,`f${w}`,`fn${w}`,`di${w}`);}
+  });
+});
+function showErr(m){const e=document.getElementById('analyze-err');e.textContent=m;e.classList.add('on');}
+function hideErr(){document.getElementById('analyze-err').classList.remove('on');}
+function startProg(){
+  document.getElementById('prog-card').classList.add('on');
+  document.getElementById('prog-bar').style.width='4%';
+  msgIdx=0;
+  (function tick(){
+    document.getElementById('prog-bar').style.width=Math.min(88,4+msgIdx*14)+'%';
+    document.getElementById('prog-msg').innerHTML=msgs[Math.min(msgIdx,msgs.length-1)]+'<span class="dots"></span>';
+    msgIdx++;msgTimer=setTimeout(tick,4500);
+  })();
+}
+function stopProg(){
+  clearTimeout(msgTimer);
+  document.getElementById('prog-bar').style.width='100%';
+  setTimeout(()=>document.getElementById('prog-card').classList.remove('on'),600);
+}
+async function analyze(){
+  hideErr();
+  if(!document.getElementById('f1').files[0])return showErr('Please upload a report first.');
+  if(mode==='dual'&&!document.getElementById('f2').files[0])return showErr('Please upload both Semester 1 and Semester 2 reports.');
+  if(remaining<=0)return showErr('This PIN has no uses remaining.');
+  const childName=document.getElementById('child-name').value.trim()||'Child';
+  const btn=document.getElementById('analyze-btn');
+  btn.disabled=true;startProg();html='';
+  const fd=new FormData();
+  fd.append('sem1',document.getElementById('f1').files[0]);
+  if(mode==='dual')fd.append('sem2',document.getElementById('f2').files[0]);
+  fd.append('pin',pin);fd.append('childName',childName);
+  try{
+    const res=await fetch('/api/analyze',{method:'POST',body:fd});
+    if(!res.ok){const e=await res.json();throw new Error(e.error||'Server error');}
+    const reader=res.body.getReader();const dec=new TextDecoder();let buf='';
+    while(true){
+      const{done,value}=await reader.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});
+      const lines=buf.split('\n');buf=lines.pop();
+      for(const line of lines){
+        if(!line.startsWith('data: '))continue;
+        try{
+          const ev=JSON.parse(line.slice(6));
+          if(ev.type==='info'){remaining=ev.remaining;document.getElementById('rem-badge').textContent=`${remaining} uses left`;}
+          if(ev.type==='text')html+=ev.content;
+          if(ev.type==='error')throw new Error(ev.message);
+        }catch(e){if(e.message&&e.message!=='done')throw e;}
+      }
+    }
+    html=html.replace(/\[Child['']?s?\s*Name\]|\[Name\]/gi,childName);
+    const m=html.match(/```html\s*([\s\S]*?)```/i);if(m)html=m[1];
+    stopProg();renderReport();
+  }catch(e){stopProg();showErr('Error: '+e.message);}
+  finally{btn.disabled=false;}
+}
+function renderReport(){
+  const card=document.getElementById('result-card');card.classList.add('on');
+  const frame=document.getElementById('report-frame');
+  frame.src=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  frame.onload=()=>{try{const h=frame.contentDocument?.documentElement?.scrollHeight;if(h>400)frame.style.height=h+'px';}catch{}};
+  card.scrollIntoView({behavior:'smooth'});
+}
+function printReport(){document.getElementById('report-frame').contentWindow.print();}
+function reset(){
+  document.getElementById('result-card').classList.remove('on');
+  ['f1','f2'].forEach(id=>document.getElementById(id).value='');
+  ['dz1','dz2'].forEach(id=>document.getElementById(id).classList.remove('done','over'));
+  ['di1','di2'].forEach(id=>document.getElementById(id).textContent='📄');
+  ['fn1','fn2'].forEach(id=>document.getElementById(id).textContent='');
+  document.getElementById('child-name').value='';html='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

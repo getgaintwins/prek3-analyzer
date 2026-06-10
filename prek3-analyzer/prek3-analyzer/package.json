@@ -1,0 +1,17 @@
+{
+  "name": "prek3-ib-analyzer",
+  "version": "2.0.0",
+  "description": "IB Pre-K3 Child Development Report Analyzer — PIN system",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node -r dotenv/config server.js",
+    "dev": "node --watch -r dotenv/config server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
